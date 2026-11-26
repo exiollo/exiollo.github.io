@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ВкусВилл · Новинка за 1 ₽</title>
+<link rel="stylesheet" href="catalog.css">
+<link rel="stylesheet" href="campaign.css">
+<link rel="stylesheet" href="orders.css">
+<link rel="stylesheet" href="device.css">
+</head>
+<body>
+<svg class="icon-library" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="ui-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></symbol>
+    <symbol id="ui-scan" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M8 8v8m3-8v8m2-8v8m3-8v8"/></symbol>
+    <symbol id="ui-filter" viewBox="0 0 24 24"><path d="M3 8h2m6 0h10M3 16h10m6 0h2"/><circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/></symbol>
+    <symbol id="ui-bookmark" viewBox="0 0 24 24"><path d="M6.5 4h11v16l-5.5-3.7L6.5 20z"/></symbol>
+    <symbol id="ui-share" viewBox="0 0 24 24"><path d="M22 10.2 13 3v4.7C6.2 8.6 3 12.5 2.5 19c3-2.9 6-4.2 10.5-4.4V19l9-8.8Z"/></symbol>
+    <symbol id="ui-trash" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="ui-card" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M6.5 9.1h11m-11 5h3.5"/></symbol>
+    <symbol id="ui-catalog" viewBox="0 0 24 24"><path d="M4.5 3v5a3.5 3.5 0 0 0 7 0V3M8 3v18m10.4 0V3c-2.8 2-3.8 5-3.8 9.2h3.8"/></symbol>
+    <symbol id="ui-store" viewBox="0 0 24 24"><path d="M2.5 7.8c4.1-5.3 14.9-5.3 19 0M5 8v11c0 1.9 14 1.9 14 0V8m-9.5 12.5v-7h5v7"/></symbol>
+    <symbol id="ui-profile" viewBox="0 0 24 24"><circle cx="12" cy="7.1" r="4.1"/><path d="M5 20.3c-1.3-1.5.8-5.7 2-6.3 1 .7 2.6 1.4 5 1.4s4-.7 5-1.4c1.2.6 3.3 4.8 2 6.3-2.6 1.3-11.4 1.3-14 0Z"/></symbol>
+    <symbol id="ui-support" viewBox="0 0 24 24"><path d="M4.1 13v-2a7.9 7.9 0 0 1 15.8 0v2m-15.8-.5H3v4.2h2.5v-4.2zm15.8 0H21v4.2h-2.5v-4.2zM6.5 17c.7 2.3 2.8 3.6 5.5 3.6h2.4M9.2 12h.1m5.4 0h.1M10.5 15.7c.9.7 2.1.7 3 0"/></symbol>
+    <symbol id="ui-basket" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5zM8 10l3-6m5 6-3-6m-4 9v4m6-4v4"/></symbol>
+    <symbol id="ui-heart" viewBox="0 0 24 24"><path d="M12 20 4.5 13c-4.4-4.2 1.6-10 5.4-6.4l2.1 2 2.1-2c3.8-3.6 9.8 2.2 5.4 6.4Z"/></symbol>
+    <symbol id="ui-flower" viewBox="0 0 24 24"><path d="M12 12c-5.8-1.7-7.2-6.2-4-7.8 1.7-.9 3.3.1 4 2.6.7-2.5 2.3-3.5 4-2.6 3.2 1.6 1.8 6.1-4 7.8Zm0 0v8m0-4c-4 0-5.5-2-6-4 2.7-.2 4.9 1.3 6 4Zm0 2c2.3 0 4.7-1.1 5.9-4.4-3.2-.1-5 1.3-5.9 4.4Z"/></symbol>
+    <symbol id="ui-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13m0-13H8.8A2.1 2.1 0 1 1 11 4.6L12 7Zm0 0h3.2A2.1 2.1 0 1 0 13 4.6L12 7Z"/></symbol>
+    <symbol id="ui-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </defs>
+</svg>
+<template id="statusTemplate"><div class="status-bar" aria-hidden="true">
+  <time>20:06</time>
+  <div class="status-icons">
+    <svg class="status-signal" viewBox="0 0 20 14"><rect x="1" y="8" width="3" height="5" rx="1"/><rect x="6" y="6" width="3" height="7" rx="1"/><rect x="11" y="3" width="3" height="10" rx="1"/><rect x="16" y="1" width="3" height="12" rx="1" opacity=".5"/></svg>
+    <svg class="status-wifi" viewBox="0 0 18 14"><path d="M1.6 4.4a11 11 0 0 1 14.8 0M4.4 7.5a7 7 0 0 1 9.2 0M7.4 10.4a2.5 2.5 0 0 1 3.2 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="11.7" r="1" fill="currentColor"/></svg>
+    <svg class="status-battery" viewBox="0 0 27 14"><rect x="1" y="2.2" width="23" height="9.6" rx="3" opacity=".35"/><rect x="1" y="2.2" width="7.1" height="9.6" rx="2"/><path d="M25.5 5.2a1.8 1.8 0 0 1 0 3.6z" opacity=".45"/></svg>
+  </div>
+</div></template>
+<main class="workbench">
+<div class="device">
+<img class="device-bezel" src="captures/iphone-frame.png" alt="" width="1039" height="2048" decoding="async">
+<div class="phone">
+  <section id="catalogPage" class="page" aria-label="Каталог">
+    <header class="sticky catalog-header">
+      <div data-status-slot></div>
+      <div class="section-toolbar" id="categoryToolbar" hidden><button class="screen-back" id="categoryBack" aria-label="Назад к категориям">‹</button><strong id="categoryTitle"></strong></div>
+      <div class="catalog-delivery" id="catalogDelivery">
+        <a class="address-link" href="#address" data-address-from="catalog"><span aria-hidden="true">♧</span><span id="catalogAddress">Москва, демо-адрес</span><span aria-hidden="true">›</span></a>
+        <div class="delivery-choice" aria-label="Ассортимент"><button data-assortment="near" aria-pressed="true"><b>ВВ рядом</b><span>Нужное за 30 минут</span></button><button data-assortment="big" aria-pressed="false"><b>Большой ВВ</b><span>Шире выбор</span></button></div>
+        <div class="time-choice"><button id="fastDelivery" aria-pressed="true">30 минут</button><button id="laterDelivery" aria-pressed="false">Другое время <span aria-hidden="true">›</span></button></div>
+      </div>
+      <div class="searchbar">
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg>
+          <input id="search" type="search" placeholder="Найти продукты" aria-label="Найти продукты">
+          <button class="scan" id="scan" aria-label="Сканировать штрихкод"><svg class="ui-icon" aria-hidden="true"><use href="#ui-scan"></use></svg></button>
+        </div>
+        <button class="catalog-tool" id="filters" aria-label="Настроить сортировку"><svg class="ui-icon" aria-hidden="true"><use href="#ui-filter"></use></svg></button>
+        <button class="catalog-tool" id="saved" aria-label="Избранное" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="#ui-bookmark"></use></svg></button>
+      </div>
+    </header>
+    <div class="catalog-body">
+      <button class="text-button category-sort" id="categorySort" hidden>⇅ По популярности</button>
+      <div id="browse">
+        <section class="cart-suggestions personal-suggestions"><div class="list-heading"><h2>Специально для вас</h2><button class="text-button" id="personalAll">Смотреть все</button></div><div class="cards" id="personalProducts"></div></section>
+        <h2>Рекомендуем</h2>
+        <div class="recommend-tiles">
+          <button class="recommend-tile recommend-history" type="button" data-info="history"><span>История покупок</span><svg class="ui-icon" aria-hidden="true"><use href="#ui-basket"></use></svg></button>
+          <button class="recommend-tile recommend-discount" type="button" data-info="discount"><span>Ваши скидки</span><svg class="ui-icon" aria-hidden="true"><use href="#ui-heart"></use></svg><b aria-hidden="true">%</b></button>
+          <button class="recommend-tile recommend-holiday" type="button" data-info="holiday"><span>С праздником, мама!</span><svg class="ui-icon" aria-hidden="true"><use href="#ui-flower"></use></svg></button>
+        </div>
+        <h2>Категории</h2>
+        <div id="categories"></div>
+      </div>
+      <section id="catalogList" aria-labelledby="productsTitle">
+        <div class="list-heading"><h2 id="productsTitle" tabindex="-1">Подобрали для вас</h2><button class="text-button" id="clearFilter" hidden>Все категории</button></div>
+        <div class="cards" id="catalogProducts"></div>
+      </section>
+    </div>
+  </section>
+  <div class="dock" id="navigation">
+      <a class="dock-promo" id="dockPromo" href="#promo" hidden><img src="tiramisu.webp" alt="" id="dockPromoImage"><span><strong>Новинка за 1 ₽</strong><small id="dockState"></small></span><b aria-hidden="true">›</b></a>
+      <a class="dock-cart" href="#cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h3l2.2 10h10.9l2.1-7H6"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg>
+        <span id="dockCount"></span><span class="dock-cart-main"><strong>Корзина <b id="dockTotal"></b></strong><small id="dockDelivery">Доставка сегодня за 30 минут бесплатно</small></span><span aria-hidden="true">›</span>
+      </a>
+      <nav class="tabbar" aria-label="Разделы приложения">
+        <button type="button" data-info="card"><svg class="ui-icon" aria-hidden="true"><use href="#ui-card"></use></svg><span>Моя карта</span></button>
+        <a href="#catalog" aria-current="page" id="navCatalog"><svg class="ui-icon" aria-hidden="true"><use href="#ui-catalog"></use></svg><span>Каталог</span></a>
+        <button type="button" data-info="shops"><svg class="ui-icon" aria-hidden="true"><use href="#ui-store"></use></svg><span>Магазины</span></button>
+        <a href="#profile" id="navProfile"><svg class="ui-icon" aria-hidden="true"><use href="#ui-profile"></use></svg><span>Профиль</span></a>
+        <button type="button" data-info="support"><svg class="ui-icon" aria-hidden="true"><use href="#ui-support"></use></svg><span>Поддержка</span></button>
+      </nav>
+  </div>
+  <section id="cartPage" class="page cart-page" aria-label="Корзина" hidden>
+    <header class="sticky cart-header">
+      <div data-status-slot></div>
+      <div class="cart-toolbar">
+        <a class="back" href="#catalog" aria-label="Назад в каталог"><svg viewBox="0 0 24 24"><path d="m12 5-7 7 7 7M5 12h15"/></svg></a>
+        <div class="cart-title"><strong id="cartTitle" tabindex="-1">Корзина</strong><small id="headerTotal"></small></div>
+        <div class="cart-actions">
+          <button id="share" type="button" aria-label="Поделиться корзиной"><svg class="ui-icon" aria-hidden="true"><use href="#ui-share"></use></svg></button>
+          <a href="#find" aria-label="Найти продукты"><svg class="ui-icon" aria-hidden="true"><use href="#ui-search"></use></svg></a>
+          <button id="emptyCart" type="button" aria-label="Очистить корзину"><svg class="ui-icon" aria-hidden="true"><use href="#ui-trash"></use></svg></button>
+        </div>
+      </div>
+    </header>
+    <div class="cart-body">
+      <button class="app-box app-row" id="cartDelivery"><span class="row-icon" aria-hidden="true">◷</span><span><small>Доставка</small><span id="cartDeliveryText">Сегодня за 30 минут</span></span><b aria-hidden="true">›</b></button>
+      <label class="app-box app-row"><span class="row-icon">♙</span><span>Заказ получит другой человек<small class="link-color">Как работает</small></span><input type="checkbox" class="toggle" aria-label="Заказ получит другой человек"></label>
+      <div id="editNotice" class="app-box app-row" hidden><span id="editNoticeText"></span><button class="text-button" id="exitEdit">Выйти</button></div>
+      <div class="campaign-slot" id="offerTop"></div>
+      <div class="app-box order-lines">
+        <div id="cartProducts"></div>
+        <div class="app-row bag-line"><span class="row-icon">♧</span><span><small>Упаковка заказа</small>Пакет-майка «Вкусвилл» малый, 8 ₽/шт</span></div>
+        <label class="comment">Комментарий сборщику<textarea id="pickerComment" maxlength="250" placeholder="Напишите, что важно учесть при сборке"></textarea></label>
+      </div>
+      <div class="campaign-slot" id="offerAfterItems"></div>
+      <div class="app-box order-settings"><button class="app-row" id="orderSettings"><span class="row-icon" aria-hidden="true">⚙</span><strong>Настройки заказа</strong><b aria-hidden="true">›</b></button><div class="settings-summary" id="settingsSummary"></div></div>
+      <section class="app-box promo-code" aria-label="Промокоды и купоны">
+        <div class="segmented"><button type="button" id="promocodeTab" aria-pressed="true">Промокоды</button><button type="button" id="couponTab" aria-pressed="false">Купоны</button></div>
+        <form id="promoForm"><input id="promoCode" placeholder="Введите промокод" aria-label="Промокод"><button type="submit" id="applyCode" disabled>Добавить</button></form>
+        <p id="codeMessage" role="status" hidden></p>
+      </section>
+      <button class="gifts-banner" type="button" data-info="gifts"><span><strong>Получайте подарки</strong><small>За покупки от 500 ₽</small></span><span class="gifts-art"><svg class="ui-icon" aria-hidden="true"><use href="#ui-gift"></use></svg><b>Витрина чудес</b></span></button>
+      <div class="campaign-slot" id="offerMiddle"></div>
+      <section class="cart-suggestions"><h2>Добавьте в заказ</h2><div id="suggestions" class="cards"></div></section>
+      <section class="green-prices" aria-labelledby="greenPricesTitle">
+        <div class="green-prices-head"><h2 id="greenPricesTitle">Зелёные ценники</h2><span>−40%</span></div>
+        <div class="green-prices-body"><p>Зелёных ценников сейчас нет</p><button class="green" type="button" data-info="discount">Смотреть скидки</button></div>
+      </section>
+      <div id="totals" class="totals" aria-live="polite"></div>
+      <section class="app-box payment"><h2>Способ оплаты</h2><button id="choosePayment" class="app-row"><span>Выберите способ оплаты</span><b aria-hidden="true">›</b></button></section>
+      <button class="app-box app-row" id="giftCard"><span class="row-icon">♔</span><span id="giftCardLabel">Подарочные карты</span><b aria-hidden="true">›</b></button>
+      <div class="app-box"><a class="app-row" href="#address" data-address-from="cart"><span class="row-icon" aria-hidden="true">⚑</span><span id="addressLabel">Москва, демо-адрес</span><b aria-hidden="true">›</b></a><label class="comment">Комментарий курьеру<textarea id="courierComment" maxlength="250" placeholder="Напишите, что важно учесть при доставке"></textarea></label></div>
+      <button class="green checkout" id="checkout">Продолжить оформление</button>
+      <p class="order-local-note">Демозаказ без оплаты и доставки</p>
+    </div>
+  </section>
+  <div class="campaign-slot cart-pinned" id="offerPinned" hidden></div>
+  <section class="page address-page" id="addressPage" aria-label="Детали адреса" hidden>
+    <header class="sticky"><div data-status-slot></div><div class="section-toolbar"><a class="screen-back" href="#cart" id="addressBack" aria-label="Назад">‹</a><strong tabindex="-1" id="addressTitle">Детали адреса</strong></div></header>
+    <form id="addressForm" class="address-form">
+      <label class="address-field">Улица и дом<input id="street" value="Москва, демо-адрес" required maxlength="100" autocomplete="off"></label>
+      <label class="private-house"><input type="checkbox" id="privateHouse"> Частный дом</label>
+      <div class="address-grid" id="addressGrid">
+        <label class="address-field">Кв/Офис<input id="flat" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+        <label class="address-field">Подъезд<input id="entrance" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+        <label class="address-field">Этаж<input id="floor" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+        <label class="address-field">Домофон<input id="intercom" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+      </div>
+      <div class="address-help"><img id="addressArt" src="captures/door-help.webp" alt=""><p id="addressHelp">Укажите номер квартиры или офиса, чтобы курьер быстро вас нашёл</p></div>
+      <button class="green" type="submit">Сохранить</button>
+    </form>
+  </section>
+  <section class="page profile-page" id="profilePage" aria-label="Профиль" hidden>
+    <header class="sticky"><div data-status-slot></div><div class="section-toolbar"><strong id="profileTitle" tabindex="-1">Профиль</strong></div></header>
+    <nav class="profile-tabs" aria-label="Разделы профиля">
+      <button type="button" data-profile="orders" aria-pressed="true">Мои заказы</button>
+      <button type="button" data-profile="receipts" aria-pressed="false">Чеки</button>
+      <button type="button" data-profile="purchases" aria-pressed="false">Покупки</button>
+      <button type="button" data-profile="payments" aria-pressed="false">Способы оплаты</button>
+    </nav>
+    <div id="profileContent" class="profile-content"></div>
+  </section>
+  <section class="page order-page" id="orderPage" aria-label="Детали заказа" hidden>
+    <header class="sticky"><div data-status-slot></div><div class="section-toolbar order-toolbar"><a class="screen-back" href="#profile" aria-label="Назад к заказам">‹</a><div><strong id="orderTitle" tabindex="-1"></strong><time id="orderDate"></time></div></div></header>
+    <div id="orderContent"></div>
+  </section>
+  <dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button id="closeDialog" aria-label="Закрыть">×</button></div><div id="dialogBody"></div></dialog>
+</div>
+</div>
+<aside class="demo-controls" id="demoControls" aria-label="Настройки демонстрации">
+  <div class="demo-visibility"><button id="hideDemoControls" type="button" aria-controls="demoControls">Скрыть панель</button></div>
+  <details id="demoPanel" open>
+    <summary>Панель MVP</summary>
+    <div class="demo-body">
+      <label class="demo-field">Дизайн карточки<select id="design"></select></label>
+      <p id="designDescription" class="demo-description" aria-live="polite"></p>
+      <label class="demo-check" id="heroAlternativesOption"><input type="checkbox" id="showHeroAlternatives" checked> Три маленьких фото</label>
+      <label class="demo-field">Место показа<select id="campaignPlacement" aria-describedby="placementDescription"></select></label>
+      <p id="placementDescription" class="demo-placement-note" aria-live="polite"></p>
+      <div class="demo-actions">
+        <button class="demo-primary" id="showVariant" type="button">Показать в корзине</button>
+        <button id="compareVariants" type="button">Сравнить карточки</button>
+      </div>
+      <details class="demo-detail">
+        <summary>Сценарии и условия</summary>
+        <div class="demo-conditions">
+          <label class="demo-field">Корзина для проверки<select id="preset">
+            <option value="starter">С исходными товарами</option>
+            <option value="empty">Пустая</option>
+            <option value="near">Чуть ниже порога</option>
+            <option value="exact">Ровно 1 500 ₽</option>
+            <option value="above">Выше порога</option>
+          </select></label>
+          <button type="button" id="applyPreset">Загрузить корзину</button>
+          <label class="demo-field">Зона доставки<select id="region"><option value="moscow">Москва</option><option value="oblast">Московская область</option><option value="other">Другой регион</option></select></label>
+          <label class="demo-check"><input type="checkbox" id="active" checked> Акция активна</label>
+          <label class="demo-field">Ассортимент акции<select id="inventory"><option value="all">Все новинки в наличии</option><option value="first">«Тирамису» закончилась</option><option value="none">Все новинки закончились</option></select></label>
+          <button type="button" id="advanceOrder" disabled>Следующий статус заказа</button>
+        </div>
+      </details>
+      <details class="demo-detail">
+        <summary>Результаты проверки</summary>
+        <div class="demo-conditions">
+          <p id="eventSummary" class="demo-description"></p>
+          <button type="button" id="feedback">Ответить на вопросы MVP</button>
+          <button type="button" id="exportEvents">Скачать журнал CSV</button>
+        </div>
+      </details>
+      <button type="button" id="reset">Начать заново</button>
+      <p id="demoStatus" class="demo-status" role="status"></p>
+    </div>
+  </details>
+</aside>
+<button class="show-demo-controls" id="showDemoControls" type="button" aria-controls="demoControls" aria-expanded="false" hidden>Панель MVP</button>
+</main>
+<dialog id="compareDialog" class="design-compare" aria-labelledby="compareTitle">
+  <header class="compare-head">
+    <div class="dialog-head"><h2 id="compareTitle">Сравнение карточек</h2><button id="closeComparison" type="button" aria-label="Закрыть сравнение">×</button></div>
+    <label class="compare-scenario">Корзина для сравнения
+      <select id="compareScenario">
+        <option value="current">Текущая</option>
+        <option value="starter">Исходная · 1 226,17 ₽</option>
+        <option value="near">Чуть ниже порога · 1 499 ₽</option>
+        <option value="exact">Ровно 1 500 ₽</option>
+        <option value="above">Выше порога · 1 559,17 ₽</option>
+      </select>
+    </label>
+    <p id="compareBalance" aria-live="polite"></p>
+  </header>
+  <div id="compareGrid" class="compare-grid"></div>
+</dialog>
+<script src="categories.js"></script>
+<script src="model.js"></script>
+<script src="catalog.js"></script>
+<script src="checkout.js"></script>
+<script src="orders.js"></script>
+<script src="campaign.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
