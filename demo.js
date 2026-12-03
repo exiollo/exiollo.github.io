@@ -6,6 +6,8 @@ const presets = {
   above:{...starter,roll:1,milk32:1}
 };
 
+let presentationMode = false;
+
 const feedbackQuestions = [
   ["clarity","Понятны условия акции?"],
   ["motivation","Хочется добавить ещё что-нибудь в заказ?"],
@@ -18,14 +20,15 @@ function renderDemoPanel() {
   byId("design").value = variant;
   byId("designDescription").textContent = campaignVariants[variant].description;
   byId("campaignPlacement").value = campaignPlacement;
-  const inMoscow = region === "moscow";
-  byId("showVariant").disabled = !inMoscow;
-  byId("compareVariants").disabled = !inMoscow;
-  byId("placementDescription").textContent = !inMoscow ? "Карточки акции доступны для Москвы" : campaignPlacement === "auto"
+  const audience = campaignAudience();
+  byId("showVariant").disabled = Boolean(audience);
+  byId("compareVariants").disabled = Boolean(audience);
+  byId("placementDescription").textContent = audience ? campaignStatus({reason:audience}) : campaignPlacement === "auto"
     ? (currentCampaignPlacement() === "offerPinned" ? "Закреплено внизу корзины" : campaignPlacements[currentCampaignPlacement()].name) : "";
   byId("heroAlternativesOption").hidden = variant !== "photo";
   byId("showHeroAlternatives").checked = heroAlternatives;
   byId("region").value = region;
+  byId("buyerProfile").value = buyerProfile;
   byId("active").checked = active;
   byId("inventory").value = inventoryMode;
   const order = currentScreen === "order" ? activeOrder : orders.find(entry => ["placed","assembling","courier"].includes(entry.stage));
@@ -42,6 +45,7 @@ function demoMessage(text) {
 }
 
 function showDemoPanel() {
+  if (presentationMode) return;
   setDemoControls(true);
   byId("demoPanel").open = true;
   byId("demoPanel").scrollIntoView({block:"nearest"});
@@ -61,14 +65,14 @@ function showVariantInCart() {
 }
 
 function exportEvents() {
-  const columns = ["at","run","event","variant","region","subtotal_rub","eligible","product","previous","reason","origin","order","total_rub","subtotal_before_rub","placement","hero_alternatives",...feedbackQuestions.map(([key]) => key)];
+  const columns = ["at","run","event","variant","region","subtotal_rub","eligible","product","previous","reason","origin","order","total_rub","subtotal_before_rub","placement","hero_alternatives",...feedbackQuestions.map(([key]) => key),"buyer_profile"];
   const quote = value => '"' + String(value ?? "").replaceAll('"','""') + '"';
   const rub = cents => cents === undefined ? "" : (cents / 100).toFixed(2).replace(".",",");
   const rows = events.map(entry => [
     entry.at,entry.run,entry.event,entry.variant,entry.region,rub(entry.subtotal),Number(entry.eligible),
     entry.product,entry.previous,entry.reason,entry.origin,entry.order,rub(entry.total),rub(entry.from),
     entry.placement,entry.heroAlternatives,
-    ...feedbackQuestions.map(([key]) => entry.answers?.[key])
+    ...feedbackQuestions.map(([key]) => entry.answers?.[key]),entry.buyerProfile
   ]);
   const csv = [columns,...rows].map(row => row.map(quote).join(";")).join("\r\n");
   const blob = new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"});
@@ -103,7 +107,7 @@ function drawComparison() {
   const scenario = byId("compareScenario").value;
   const data = scenario === "current" ? liveCampaignData() : {...campaignState(subtotal(presets[scenario])),selected:null};
   byId("compareBalance").textContent = "Товары на " + money(data.sum) + " · " + campaignStatus(data);
-  byId("compareGrid").innerHTML = data.reason === "region" ? "" : Object.entries(campaignVariants).map(([key,design]) =>
+  byId("compareGrid").innerHTML = !data.visible ? "" : Object.entries(campaignVariants).map(([key,design]) =>
     '<article class="compare-item"><h3>' + design.name + '</h3><p>' + design.description + '</p><div class="compare-preview" inert>' +
     renderPromoCard(key,data,"compare-card-" + key,"compare-title-" + key) +
     '</div><button type="button" class="text-button compare-apply" data-compare-design="' + key + '" aria-label="Показать в корзине · ' +
@@ -147,6 +151,10 @@ byId("region").onchange = event => {
   renderCheckoutDetails();
   updateCampaignConditions();
 };
+byId("buyerProfile").onchange = event => {
+  buyerProfile = event.target.value;
+  updateCampaignConditions();
+};
 byId("active").onchange = event => {
   active = event.target.checked;
   updateCampaignConditions();
@@ -187,6 +195,19 @@ byId("hideDemoControls").onclick = () => {
   revealDemoControls.focus({preventScroll:true});
 };
 revealDemoControls.onclick = showDemoPanel;
+byId("hidePresentationPanel").onclick = () => {
+  presentationMode = true;
+  demoControls.hidden = true;
+  revealDemoControls.hidden = true;
+  demoControls.closest(".workbench").classList.add("panel-hidden","presentation-mode");
+  window.scrollTo({top:0});
+  alignDeviceDialog();
+  const page = document.querySelector(".phone > .page:not([hidden])");
+  if (page) {
+    page.tabIndex = -1;
+    page.focus({preventScroll:true});
+  }
+};
 
 function alignDeviceDialog() {
   if (!desktopLayout.matches) return;

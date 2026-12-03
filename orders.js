@@ -145,7 +145,7 @@ function orderItem(key,count,isPromo = false) {
   const unit = isPromo ? "1 ₽ по акции" : product.list;
   const line = isPromo ? promoPrice : product.price * count;
   const qty = product.kg && !isPromo ? rubles.format(product.kg * count) + " кг" : count + " шт";
-  return '<li class="receipt-item"><img src="' + imageFor(key) + '" alt=""><div><span>' + product.name + '</span><b class="' + (isPromo ? "receipt-promo" : "") + '">' + unit + '</b></div><div><strong>' + money(line) + '</strong><small>' + qty + '</small></div></li>';
+  return '<li class="receipt-item"><img src="' + escapeHTML(imageFor(key)) + '" alt=""><div><span>' + escapeHTML(product.name) + '</span><b class="' + (isPromo ? "receipt-promo" : "") + '">' + escapeHTML(unit) + '</b></div><div><strong>' + money(line) + '</strong><small>' + qty + '</small></div></li>';
 }
 
 function orderComment(order,which,label) {
@@ -193,7 +193,7 @@ function setProfileTab(tab) {
 
 function profileOrderCard(order) {
   const stage = stageFor(order);
-  const images = Object.keys(order.items).slice(0,4).map(key => '<img src="' + imageFor(key) + '" alt="">').join("");
+  const images = Object.keys(order.items).slice(0,4).map(key => '<img src="' + escapeHTML(imageFor(key)) + '" alt="">').join("");
   return '<article class="profile-order"><a class="profile-order-link" href="#order/' + order.id + '"><div><strong>Доставка</strong><b>' + money(order.total) + '</b></div><small>' + escapeHTML(orderAddress(order).street) + '</small>' +
     '<div class="profile-order-line"><strong>Заказ №' + order.id + '</strong><span>' + stage.label + '</span></div><div class="order-thumbs">' + images + '</div></a>' +
     (order.stage === "placed" ? '<button class="profile-edit" data-edit-id="' + order.id + '">Добавить товары</button>' : '') + '</article>';
@@ -215,7 +215,7 @@ function renderProfile() {
   }
   if (profileTab === "purchases") {
     const purchased = [...new Set(orders.filter(order => order.stage !== "cancelled").flatMap(order => Object.keys(order.items)))];
-    area.innerHTML = '<h2>Покупки</h2>' + (purchased.length ? '<div class="cards">' + purchased.map(productCard).join("") + '</div>' : '<p class="profile-empty">Здесь появятся товары из ваших демозаказов.</p>');
+    area.innerHTML = '<h2>Покупки</h2>' + (purchased.length ? '<div class="cards">' + purchased.map(key => productCard(key)).join("") + '</div>' : '<p class="profile-empty">Здесь появятся товары из ваших демозаказов.</p>');
     return;
   }
   const recent = orders.filter(order => order.stage !== "cancelled" && order.stage !== "delivered");
@@ -240,11 +240,7 @@ byId("profilePage").addEventListener("click",event => {
   }
   if (bookmark) {
     const key = bookmark.dataset.bookmark;
-    if (favorites.has(key)) favorites.delete(key);
-    else favorites.add(key);
-    saveState();
-    renderProfile();
-    renderCatalog();
+    setBookmark(key,!favorites.has(key));
   }
 });
 

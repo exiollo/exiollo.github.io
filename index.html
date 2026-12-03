@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="campaign.css">
 <link rel="stylesheet" href="orders.css">
 <link rel="stylesheet" href="device.css">
+<link rel="stylesheet" href="product.css">
 </head>
 <body>
 <svg class="icon-library" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
@@ -27,6 +28,11 @@
     <symbol id="ui-heart" viewBox="0 0 24 24"><path d="M12 20 4.5 13c-4.4-4.2 1.6-10 5.4-6.4l2.1 2 2.1-2c3.8-3.6 9.8 2.2 5.4 6.4Z"/></symbol>
     <symbol id="ui-flower" viewBox="0 0 24 24"><path d="M12 12c-5.8-1.7-7.2-6.2-4-7.8 1.7-.9 3.3.1 4 2.6.7-2.5 2.3-3.5 4-2.6 3.2 1.6 1.8 6.1-4 7.8Zm0 0v8m0-4c-4 0-5.5-2-6-4 2.7-.2 4.9 1.3 6 4Zm0 2c2.3 0 4.7-1.1 5.9-4.4-3.2-.1-5 1.3-5.9 4.4Z"/></symbol>
     <symbol id="ui-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13m0-13H8.8A2.1 2.1 0 1 1 11 4.6L12 7Zm0 0h3.2A2.1 2.1 0 1 0 13 4.6L12 7Z"/></symbol>
+    <symbol id="ui-back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="ui-export" viewBox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></symbol>
+    <symbol id="ui-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></symbol>
+    <symbol id="ui-list-add" viewBox="0 0 24 24"><path d="M14 20H4V4h15v9m-8-4h5m-8 0h.1m3 4h3m-6 0h.1m0 4h.1m7 1h7m-3.5-3.5v7"/></symbol>
+    <symbol id="ui-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 4.6 3.2 7.7 8 10 4.8-2.3 8-5.4 8-10V6zM8 12l2.5 2.5L16 9"/></symbol>
     <symbol id="ui-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   </defs>
 </svg>
@@ -62,6 +68,7 @@
       </div>
     </header>
     <div class="catalog-body">
+      <nav id="subcategoryFilters" class="subcategory-filters" aria-label="Подкатегории" hidden></nav>
       <button class="text-button category-sort" id="categorySort" hidden>⇅ По популярности</button>
       <div id="browse">
         <section class="cart-suggestions personal-suggestions"><div class="list-heading"><h2>Специально для вас</h2><button class="text-button" id="personalAll">Смотреть все</button></div><div class="cards" id="personalProducts"></div></section>
@@ -77,8 +84,23 @@
       <section id="catalogList" aria-labelledby="productsTitle">
         <div class="list-heading"><h2 id="productsTitle" tabindex="-1">Подобрали для вас</h2><button class="text-button" id="clearFilter" hidden>Все категории</button></div>
         <div class="cards" id="catalogProducts"></div>
+        <button class="catalog-more" id="loadMoreProducts" type="button" hidden>Показать ещё</button>
       </section>
     </div>
+  </section>
+  <section id="productPage" class="page product-page" aria-labelledby="productTitle" hidden>
+    <header class="product-top">
+      <div data-status-slot></div>
+      <nav class="product-toolbar" aria-label="Действия с товаром">
+        <button class="product-circle" id="productBack" type="button" aria-label="Назад"><svg class="ui-icon" aria-hidden="true"><use href="#ui-back"></use></svg></button>
+        <div class="product-toolbar-actions">
+          <button class="product-circle" id="shareProduct" type="button" aria-label="Поделиться товаром"><svg class="ui-icon" aria-hidden="true"><use href="#ui-export"></use></svg></button>
+          <button class="product-circle" id="bookmarkProduct" type="button" aria-label="Сохранить товар" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="#ui-bookmark"></use></svg></button>
+        </div>
+      </nav>
+    </header>
+    <article id="productContent"></article>
+    <output id="productStatus" class="product-status" role="status" hidden></output>
   </section>
   <div class="dock" id="navigation">
       <a class="dock-promo" id="dockPromo" href="#promo" hidden><img src="tiramisu.webp" alt="" id="dockPromoImage"><span><strong>Новинка за 1 ₽</strong><small id="dockState"></small></span><b aria-hidden="true">›</b></a>
@@ -179,7 +201,7 @@
     <div class="demo-body">
       <label class="demo-field">Дизайн карточки<select id="design"></select></label>
       <p id="designDescription" class="demo-description" aria-live="polite"></p>
-      <label class="demo-check" id="heroAlternativesOption"><input type="checkbox" id="showHeroAlternatives" checked> Три маленьких фото</label>
+      <label class="demo-check" id="heroAlternativesOption"><input type="checkbox" id="showHeroAlternatives" checked> Показать другие новинки на карточке</label>
       <label class="demo-field">Место показа<select id="campaignPlacement" aria-describedby="placementDescription"></select></label>
       <p id="placementDescription" class="demo-placement-note" aria-live="polite"></p>
       <div class="demo-actions">
@@ -198,6 +220,14 @@
           </select></label>
           <button type="button" id="applyPreset">Загрузить корзину</button>
           <label class="demo-field">Зона доставки<select id="region"><option value="moscow">Москва</option><option value="oblast">Московская область</option><option value="other">Другой регион</option></select></label>
+          <label class="demo-field">Средний чек за прошлый месяц<select id="buyerProfile">
+            <option value="target">1 350 ₽ · постоянный покупатель</option>
+            <option value="lowerEdge">1 200 ₽ · нижняя граница</option>
+            <option value="upperEdge">1 500 ₽ · верхняя граница</option>
+            <option value="below">1 100 ₽ · вне сегмента</option>
+            <option value="above">1 600 ₽ · вне сегмента</option>
+            <option value="new">Новый покупатель</option>
+          </select></label>
           <label class="demo-check"><input type="checkbox" id="active" checked> Акция активна</label>
           <label class="demo-field">Ассортимент акции<select id="inventory"><option value="all">Все новинки в наличии</option><option value="first">«Тирамису» закончилась</option><option value="none">Все новинки закончились</option></select></label>
           <button type="button" id="advanceOrder" disabled>Следующий статус заказа</button>
@@ -211,6 +241,7 @@
           <button type="button" id="exportEvents">Скачать журнал CSV</button>
         </div>
       </details>
+      <button type="button" id="hidePresentationPanel">Скрыть панель MVP до перезагрузки страницы</button>
       <button type="button" id="reset">Начать заново</button>
       <p id="demoStatus" class="demo-status" role="status"></p>
     </div>
@@ -234,12 +265,15 @@
   </header>
   <div id="compareGrid" class="compare-grid"></div>
 </dialog>
-<script src="categories.js"></script>
-<script src="model.js"></script>
-<script src="catalog.js"></script>
-<script src="checkout.js"></script>
-<script src="orders.js"></script>
-<script src="campaign.js"></script>
-<script src="demo.js"></script>
+<script defer src="categories.js"></script>
+<script defer src="catalog-data.js"></script>
+<script defer src="catalog-index.js"></script>
+<script defer src="model.js"></script>
+<script defer src="catalog.js"></script>
+<script defer src="checkout.js"></script>
+<script defer src="orders.js"></script>
+<script defer src="campaign.js"></script>
+<script defer src="product.js"></script>
+<script defer src="demo.js"></script>
 </body>
 </html>
