@@ -1,0 +1,110 @@
+.phone :is(button,a[href],.toggle){-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .18s ease,color .18s ease,box-shadow .18s ease,scale .14s ease}
+.phone :is(button:not(:disabled),a[href]):active{scale:.98}
+.phone .item-photo:active{scale:1}
+.toggle::after{transition:translate .2s ease-out}
+.toggle:checked::after{left:2px;translate:19px 0}
+.product-page{background:#f3f3f3;overscroll-behavior-y:contain}
+.product-top{position:sticky;z-index:4;top:0;height:0}
+.product-top .status-bar{background:#f5f5f5;transition:background-color .18s ease}
+.product-toolbar{
+  display:flex;align-items:flex-start;justify-content:space-between;padding:8px 15px 9px;
+  pointer-events:none;transition:background-color .22s ease,backdrop-filter .22s ease
+}
+.product-page.is-scrolled .product-toolbar,.product-page.is-scrolled .status-bar{background:#fffffff5}
+.product-toolbar-actions{display:flex;gap:clamp(8px,4cqi,16px)}
+.product-circle{
+  display:grid;place-items:center;pointer-events:auto;
+  padding:0;width:clamp(37px,10.4cqi,44px);height:clamp(37px,10.4cqi,44px);
+  border:0;border-radius:50%;background:#fff;color:#161616;box-shadow:0 1px 14px #0000000c
+}
+.product-circle .ui-icon{height:20px;width:20px;stroke-width:2}
+.product-circle[aria-pressed=true]{color:var(--green)}
+.product-circle[aria-pressed=true] .ui-icon{fill:#e2f5e6}
+.product-hero{position:relative;padding-top:clamp(36px,14.5cqi,62px);background:#f5f5f5}
+.product-pictures{display:flex;width:100%;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+.product-frame{flex:0 0 100%;min-width:0;aspect-ratio:1.5;scroll-snap-align:start;background:#f5f5f5}
+.product-frame img{display:block;width:100%;height:100%;object-fit:cover;animation:photo-arrive .2s ease-out}
+.product-dots{position:absolute;left:50%;bottom:14px;translate:-50% 0;display:flex;gap:2px;background:#ffffffa8;border-radius:20px;padding:0 5px}
+.product-dots button{width:24px;height:24px;border:0;background:transparent;padding:0;display:grid;place-items:center}
+.product-dots button::after{content:"";width:7px;height:7px;background:#a0a0a0;border-radius:50%;transition:background-color .18s ease,scale .18s ease}
+.product-dots [aria-current=true]::after{background:#252525;scale:1.23}
+.product-rating{
+  position:absolute;bottom:0;left:15px;display:flex;gap:4px;align-items:center;
+  border:0;border-radius:9px 9px 0 0;padding:4px 8px 1px;background:white;color:#bd4d0b;font-size:15px;font-weight:650
+}
+.product-rating .ui-icon,.review-score .ui-icon{width:16px;height:16px;fill:currentColor}
+.product-heading,.detail-shortcuts,.detail-related,.detail-specs,.detail-review-end{margin-bottom:8px;background:#fff}
+.product-heading{padding:10px 15px 16px}
+.product-heading h1{margin:0;font-size:clamp(21px,5.6cqi,25px);line-height:1.15;letter-spacing:-.02em;overflow-wrap:anywhere}
+.product-heading h1:focus{outline:none}
+.product-meta{margin-top:5px;color:#686868;font-size:clamp(13px,3.8cqi,16px)}
+.product-purchase{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.product-cost{min-width:0}
+.product-cost b{display:inline-block;font-size:clamp(18px,5.25cqi,24px);line-height:1.15;overflow-wrap:anywhere}
+.product-cost .ticket-price{
+  color:#fff;background:#3c75cb;border-radius:5px;padding:6px 12px;
+  mask:radial-gradient(circle 5px at 0 50%,transparent 99%,#000) left/51% 100% no-repeat,
+       radial-gradient(circle 5px at 100% 50%,transparent 99%,#000) right/51% 100% no-repeat
+}
+.product-cost .new-label{margin:4px 0 0}
+.product-buy{inline-size:min(44%,160px);flex:none}
+.product-buy .green{width:100%;min-height:42px}
+.product-buy .qty{min-height:42px}
+.product-buy .qty button{min-height:42px;width:36px}
+.detail-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:11px 9px 12px}
+.detail-shortcut{
+  min-width:0;display:grid;justify-items:center;align-content:start;gap:5px;padding:4px 0 0;border:0;
+  background:none;color:#5d5d5d;line-height:1.18;font-size:clamp(10px,3.05cqi,13px)
+}
+.shortcut-icon{height:clamp(35px,10.1cqi,45px);width:clamp(35px,10.1cqi,45px);display:grid;place-items:center;border-radius:50%;background:#e2f7e9;color:#158242}
+.shortcut-icon .ui-icon{width:19px;height:19px}
+.shortcut-icon.reviews{background:#fff1e6;color:#ae4d08}
+.shortcut-icon.favorite{background:#f2f2f2;color:#767676}
+.detail-shortcut[aria-pressed=true] .shortcut-icon{background:#d6f2df;color:#168641}
+.detail-shortcut[aria-pressed=true] .favorite .ui-icon{fill:#c0e8cb}
+.detail-related>summary,.detail-block>summary{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer
+}
+.detail-related>summary::-webkit-details-marker,.detail-block>summary::-webkit-details-marker{display:none}
+.detail-related>summary{padding:13px 15px 10px;font-size:clamp(16px,4.7cqi,21px);line-height:1.2;font-weight:730}
+.detail-related>summary .ui-icon,.detail-block>summary .ui-icon{width:17px;height:17px;color:#686868;transition:rotate .2s ease}
+:is(.detail-related,.detail-block)[open]>summary>.ui-icon{rotate:180deg}
+.detail-strip{display:grid;grid-auto-flow:column;grid-auto-columns:37%;align-items:stretch;gap:8px;overflow:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:1px 15px 14px;scroll-padding-inline:15px;scrollbar-width:none}
+.detail-strip .item-card{scroll-snap-align:start}
+.detail-strip .item-info h3{font-size:12px}
+.detail-strip .item-card .bookmark{width:27px;height:27px}
+.detail-specs{padding:0 15px}
+.detail-block{border-bottom:1px solid #e8e8e8}
+.detail-block>summary{min-height:49px;padding:9px 0;color:#606060;font-weight:650;line-height:1.25}
+.detail-block[open]>.detail-value,.detail-related[open]>.detail-strip{animation:card-arrive .22s ease-out}
+.detail-value{padding:0 0 14px;font-size:clamp(13px,3.85cqi,16px);line-height:1.42;overflow-wrap:anywhere}
+.detail-docs>summary{justify-content:start;color:var(--text)}
+.detail-docs>summary>.ui-icon{margin-left:auto}
+.detail-document{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;background:#e5f1fb;color:#257fb8}
+.detail-docs summary .detail-document .ui-icon{width:16px;height:16px;color:inherit}
+.detail-link{display:inline-block;color:#087733;font-weight:650;line-height:1.3}
+.detail-foot{padding:12px 0;color:#666;font-size:12px}
+.detail-foot:empty{display:none}
+.detail-review-end{padding:12px 15px 17px;margin:0}
+.detail-review-end button{width:100%;min-height:44px}
+.product-status{position:absolute;z-index:7;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));translate:-50% 0;inline-size:max-content;max-inline-size:calc(100% - 32px);border-radius:12px;padding:8px 13px;background:#21372b;color:#fff;text-align:center;animation:card-arrive .2s ease-out}
+.detail-dialog{display:grid;gap:10px}
+.review-score{display:flex;gap:5px;align-items:center;color:#ac4408}
+.shopping-list{display:grid;gap:6px;padding-left:22px;margin:4px 0}
+#dialog[open]:not(.sheet){animation:detail-appear .22s ease-out}
+#dialog.sheet[open]:not(.campaign-sheet){animation:detail-slide .26s cubic-bezier(.2,.72,.24,1)}
+@keyframes detail-slide{from{opacity:.55;translate:0 40px}}
+#dialog[open]::backdrop{animation:backdrop-appear .2s ease-out}
+@keyframes detail-appear{from{opacity:0;scale:.98}}
+@keyframes backdrop-appear{from{opacity:0}}
+@keyframes card-arrive{from{opacity:.55;translate:0 5px}}
+@keyframes photo-arrive{from{opacity:.7}}
+@media(max-width:735px){
+  .workbench.presentation-mode .phone{height:100dvh}
+  .tabbar{padding-bottom:env(safe-area-inset-bottom)}
+  .phone :is(input:not([type=checkbox],[type=radio]),textarea,select){font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .phone :is(button,a[href],.toggle,.toggle::after,.item-card,.item-photo img,.cart-item img,.product-frame img,.product-status,.product-toolbar,.status-bar,.detail-value,.detail-strip,.product-dots button::after,.detail-block>summary .ui-icon,.detail-related>summary .ui-icon),
+  #dialog[open]:not(.sheet),#dialog.sheet[open]:not(.campaign-sheet),#dialog[open]::backdrop{animation:none;transition:none}
+}

@@ -1,12 +1,9 @@
 const campaignVariants = {
-  photo:{name:"Главная новинка",placement:"offerTop",description:"Запеканка «Тирамису» на первом плане. Сердечко, звёздочки и маленькие фото трёх других новинок."},
-  goal:{name:"До новинки",placement:"offerTop",description:"Крупно показано, сколько осталось до новинки. На шкале отмечена цель."},
-  tiles:{name:"Витрина за 1 ₽",placement:"offerTop",description:"Четыре товарных купона видны сразу. Нажатие на фото открывает подборку с выбранной позицией."},
-  addon:{name:"Новинка к заказу",placement:"offerAfterItems",description:"Фото, цена и быстрое добавление в одной строке после товаров. Остальные вкусы доступны в подборке."},
-  strip:{name:"Напоминание о новинке",placement:"offerPinned",description:"Компактная полоска с фото, прогрессом и кнопкой остаётся внизу при прокрутке корзины."},
-  task:{name:"Цель и награда",placement:"offerTop",description:"Условие заказа и прогресс сверху. Новинка и её цена выделены в отдельном блоке ниже."},
-  dock:{name:"Ценник на 1 ₽",placement:"offerTop",description:"Цена крупным шрифтом на тёмно-зелёном фоне рядом с фото товара."},
-  shelf:{name:"Полка новинок",placement:"offerMiddle",description:"Прокручиваемая подборка новинок с отдельной кнопкой для каждого товара."}
+  photo:{name:"Главная новинка",placement:"offerTop",description:"Один товар на первом плане, остальные новинки рядом."},
+  goal:{name:"До новинки",placement:"offerTop",description:"Сумма до порога и шкала покупки с отметкой у цели."},
+  tiles:{name:"Витрина за 1 ₽",placement:"offerTop",description:"Все четыре новинки видны сразу. Нажмите на фото, чтобы открыть товар в подборке."},
+  strip:{name:"Напоминание о новинке",placement:"offerPinned",description:"Компактная карточка внизу корзины, пока вы смотрите товары."},
+  shelf:{name:"Полка новинок",placement:"offerMiddle",description:"Горизонтальная подборка с фото, обычной ценой и выбором товара."}
 };
 
 const campaignPlacements = {
@@ -16,22 +13,31 @@ const campaignPlacements = {
   offerMiddle:{name:"Перед рекомендациями"}
 };
 
-const retiredDesigns = {top:"goal",ticket:"tiles",total:"task",prompt:"goal",list:"tiles",review:"addon"};
-if (!Object.hasOwn(campaignVariants,variant)) variant = Object.hasOwn(retiredDesigns,variant) ? retiredDesigns[variant] : "photo";
+const retiredDesigns = {
+  addon:"strip",task:"goal",dock:"photo",
+  top:"goal",ticket:"tiles",total:"goal",prompt:"goal",list:"tiles",review:"strip"
+};
+if (!Object.hasOwn(campaignVariants,variant)) {
+  variant = Object.hasOwn(retiredDesigns,variant) ? retiredDesigns[variant] : "photo";
+}
 if (!Object.hasOwn(campaignPlacements,campaignPlacement)) campaignPlacement = "auto";
 
 const heartIcon = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17.3 3.5 11A4.3 4.3 0 0 1 10 5.4 4.3 4.3 0 0 1 16.5 11Z"/></svg>';
-const sparkleIcon = '<svg class="offer-sparkles" viewBox="0 0 60 55" aria-hidden="true"><path d="M38 2c1.5 10 4 12.5 14 14-10 1.5-12.5 4-14 14-1.5-10-4-12.5-14-14 10-1.5 12.5-4 14-14ZM11 29c.9 6 2.3 7.4 8.3 8.3-6 .9-7.4 2.3-8.3 8.3-.9-6-2.3-7.4-8.3-8.3 6-.9 7.4-2.3 8.3-8.3Z"/><circle cx="48" cy="39" r="2.4"/></svg>';
 const giftIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13m0-13H8.8A2.1 2.1 0 1 1 11 4.6L12 7Zm0 0h3.2A2.1 2.1 0 1 0 13 4.6L12 7Z"/></svg>';
 const tickIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
 const infoIcon = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v4m0-7h.01"/></svg>';
-const ruleText = "Одна новинка на заказ. Доставка, упаковка и акционная новинка не входят в порог.";
+const campaignRulesButton = '<button type="button" class="campaign-rules" data-campaign-action="rules" aria-haspopup="dialog">' +
+  infoIcon + ' Как это работает</button>';
+const compactRulesButton = '<button type="button" class="campaign-rules compact-rules" data-campaign-action="rules" aria-haspopup="dialog" aria-label="Как это работает">' +
+  infoIcon + '</button>';
 const thresholdLabel = money(threshold).replace(" ₽","\u00a0₽");
 const promoPriceLabel = money(promoPrice);
 const offerLabel = "Новинка за " + promoPriceLabel;
 const offerCondition = "При заказе от " + thresholdLabel;
 const deliveryProgressLabel = "Сумма товаров для акции";
+const ruleText = "Одна новинка на заказ. Доставка, упаковка и акционная новинка не входят в порог.";
 let lastCampaignView = "";
+let lastCampaignScreen = "";
 let campaignVisit = 0;
 
 function currentCampaignPlacement() {
@@ -45,6 +51,7 @@ function liveCampaignData() {
 function campaignStatus(data) {
   if (data.selected) return varieties[data.selected].short + " в корзине";
   if (data.reason === "region") return "Акция действует в Москве";
+  if (data.reason === "audience") return "Персональное предложение недоступно";
   if (data.reason === "ended") return "Акция завершилась";
   if (data.reason === "stock") return "Новинки закончились";
   if (data.reason === "threshold") return "До новинки осталось " + money(data.remaining);
@@ -52,7 +59,9 @@ function campaignStatus(data) {
 }
 
 function shortCampaignStatus(data) {
-  return data.reason === "threshold" ? "Ещё " + money(data.remaining) : campaignStatus(data);
+  if (data.selected) return "Новинка в корзине";
+  if (data.reason === "threshold") return "Ещё " + money(data.remaining);
+  return data.eligible ? "Можно выбрать новинку" : campaignStatus(data);
 }
 
 function featuredKey(data) {
@@ -88,15 +97,15 @@ function amountProgress(data) {
     '" style="--filled:' + filled / threshold * 100 + '%"><div></div></div>';
 }
 
-function campaignProgress(data) {
-  const label = campaignStatus(data);
+function campaignProgress(data,label = campaignStatus(data)) {
   if (!showCampaignProgress(data)) return '<p class="campaign-progress-label">' + label + '</p>';
-  return '<div class="campaign-progress-label"><strong>' + label + '</strong><span>' + money(data.sum) + ' / ' + thresholdLabel + '</span></div>' +
+  const total = data.eligible ? "От " + thresholdLabel : money(data.sum) + ' / ' + thresholdLabel;
+  return '<div class="campaign-progress-label"><strong>' + label + '</strong><span>' + total + '</span></div>' +
     amountProgress(data);
 }
 
-function campaignAction(data,{compact = false,choose = "Выбрать за " + promoPriceLabel} = {}) {
-  const style = compact ? "campaign-small-action" : "green";
+function campaignAction(data,{compact = false,choose = "Выбрать новинку"} = {}) {
+  const style = compact ? "green campaign-small-action" : "green";
   if (data.reason === "threshold") return '<a class="' + style + ' campaign-browse" href="#add-more" data-campaign-browse>В каталог</a>';
   if (!data.eligible) return "";
   const label = data.selected ? (compact ? "Заменить" : "Заменить новинку") : choose;
@@ -107,121 +116,127 @@ function campaignNote(data) {
   return data.notice ? '<p class="offer-note" role="status">' + data.notice + '</p>' : "";
 }
 
+function campaignFooter(data,withAction = true) {
+  return campaignNote(data) + '<div class="campaign-footer">' + campaignRulesButton + (withAction ? campaignAction(data) : "") + '</div>';
+}
+
 function photoCard(data,id) {
   const key = featuredKey(data);
   const others = heroAlternatives ? data.available.filter(item => item !== key) : [];
-  const photos = others.map(item => '<button class="offer-avatar" type="button" data-preview-novelty="' + item + '" aria-label="Посмотреть: ' +
+  const photos = others.map(item =>
+    '<button class="hero-thumbnail" type="button" data-preview-novelty="' + item + '" aria-label="Посмотреть: ' +
     noveltyName(item) + '">' + noveltyPhoto(item) + '</button>').join("");
-  return '<div class="offer-head"><span class="offer-label">' + heartIcon + ' Попробуйте новинку</span><span class="offer-goal">от ' + thresholdLabel + '</span></div>' +
-    '<div class="offer-product"><div class="offer-art">' + noveltyPhoto(key) + sparkleIcon + '</div><div class="offer-copy">' +
-    campaignHeading(id) + '<p class="offer-flavor">' + noveltyName(key) + '</p>' + priceTag(key) +
-    (photos ? '<div class="offer-alternatives"><div class="offer-avatars">' + photos + '</div><span>Ещё ' + others.length + ' на выбор</span></div>' : '') +
-    '</div></div>' + campaignProgress(data) + campaignAction(data) + campaignNote(data);
+  return `<div class="photo-lead">
+    <div class="photo-copy">
+      ${campaignHeading(id)}
+      <p class="photo-name">${noveltyName(key)}</p>
+      <p class="photo-usual">вместо <del>${money(products[key].price)}</del></p>
+    </div>
+    <div class="photo-figure" aria-hidden="true">
+      <div class="photo-image">${noveltyPhoto(key)}</div>
+      <span class="offer-glint"></span><span class="offer-glint"></span>
+    </div>
+  </div>
+  <div class="photo-summary">
+    <div class="photo-progress">${campaignProgress(data,shortCampaignStatus(data))}</div>
+    ${photos ? '<div class="hero-thumbnails" role="group" aria-label="Другие новинки">' + photos + '</div>' : ''}
+  </div>${campaignFooter(data)}`;
 }
 
 function goalCard(data,id) {
   const locked = data.reason === "threshold";
-  const key = featuredKey(data);
-  const hasProgress = showCampaignProgress(data);
-  const message = data.eligible && !data.selected ? "Выберите одну новинку из подборки." : campaignStatus(data);
-  return '<div class="goal-head"><span class="goal-mark">' + giftIcon + '</span>' + campaignHeading(id) +
-    (data.eligible ? '<span class="goal-badge">' + tickIcon + ' Порог достигнут</span>' : '') + '</div>' +
-    '<div class="goal-hero"><div class="goal-copy">' +
-    (hasProgress ? '<strong class="goal-amount">' + (locked ? 'Ещё ' + money(data.remaining) : money(data.sum)) + '</strong>' +
-      '<p>' + (locked ? "До порога " + thresholdLabel : "Товары в заказе") + '</p>' : '<strong class="goal-state">' + message + '</strong>') +
-    '</div><div class="goal-art">' + noveltyPhoto(key) + '</div></div>' +
-    (hasProgress ? amountProgress(data) +
-      '<div class="goal-labels"><span>' + (locked ? "Товары на " + money(data.sum) : message) +
-      '</span>' + (locked ? '' : '<span>Порог ' + thresholdLabel + '</span>') + '</div>' : '') +
-    campaignAction(data) + campaignNote(data);
+  const progress = showCampaignProgress(data);
+  const heading = locked ? "Ещё " + money(data.remaining) : data.eligible ? "Порог достигнут" : campaignStatus(data);
+  const message = progress ? (data.selected ? campaignStatus(data) : locked ? "До заказа на " + thresholdLabel : offerCondition) : "";
+  return `<div class="goal-lead">
+    <div class="goal-copy">
+      ${campaignHeading(id)}
+      <strong class="goal-amount">${heading}</strong>
+      ${message ? '<p class="campaign-condition">' + message + '</p>' : ''}
+    </div>
+    <div class="goal-gift" aria-hidden="true">
+      <img src="brand/offer-gift.webp" width="260" height="260" alt="">
+      <span class="offer-glint"></span>
+    </div>
+  </div>
+  ${progress ? '<div class="goal-track">' + amountProgress(data) + '<span class="goal-finish" aria-hidden="true">' +
+    (data.eligible ? tickIcon : giftIcon) + '</span></div>' : ""}
+  ${campaignFooter(data)}`;
 }
 
 function couponTile(key,data) {
-  const unavailable = !data.available.includes(key) || !showCampaignProgress(data);
+  const inStock = data.available.includes(key);
   const chosen = data.selected === key;
-  const status = chosen ? "В корзине" : !data.available.includes(key) ? "Нет в наличии" : "Недоступно";
-  return '<button type="button" class="coupon-tile' + (chosen ? " is-chosen" : "") + '" data-preview-novelty="' + key + '"' +
-    (unavailable || chosen ? ' disabled' : '') + '><span class="coupon-image">' + noveltyPhoto(key) +
-    '<strong class="coupon-price">' + promoPriceLabel + '</strong></span><span class="coupon-name">' + noveltyName(key) + '</span>' +
-    (unavailable || chosen ? '<small>' + status + '</small>' : '') + '</button>';
+  const disabled = !inStock || !showCampaignProgress(data) || chosen;
+  const status = chosen ? "В корзине" : !inStock ? "Нет в наличии" : "";
+  return `<button type="button" class="coupon-tile${chosen ? " is-chosen" : ""}" data-preview-novelty="${key}"${disabled ? " disabled" : ""}>
+    <span class="coupon-image">${noveltyPhoto(key)}</span>
+    <span class="coupon-copy">
+      <strong>${noveltyName(key)}</strong>
+      ${status ? '<small>' + status + '</small>' : ""}
+    </span>
+  </button>`;
 }
 
 function couponGridCard(data,id) {
-  return '<div class="campaign-section-head">' + campaignHeading(id,"Витрина за " + promoPriceLabel) +
-    '<p class="campaign-condition">Одна новинка на выбор ' + offerCondition.toLowerCase() + '</p></div>' +
-    '<div class="coupon-grid">' + variantKeys.map(key => couponTile(key,data)).join("") + '</div>' +
-    '<p class="campaign-status">' + campaignStatus(data) + '</p>' + campaignAction(data) + campaignNote(data);
-}
-
-function addonCard(data,id) {
-  const key = featuredKey(data);
-  const directAdd = data.eligible && !data.selected;
-  const action = directAdd
-    ? '<button class="campaign-small-action" type="button" data-campaign-product="' + key + '" aria-label="Добавить за ' + promoPriceLabel + ' · ' + noveltyName(key) + '">Добавить</button>'
-    : campaignAction(data,{compact:true});
-  return '<div class="addon-row"><span class="addon-image">' + noveltyPhoto(key) + '</span><div class="addon-copy">' +
-    campaignHeading(id,noveltyName(key)) + priceTag(key) +
-    (data.selected ? '<span class="addon-selected">' + tickIcon + ' В корзине</span>' : '') + '</div>' + action + '</div>' +
-    '<div class="addon-foot"><div><p class="campaign-condition">' + offerCondition + '</p><strong>' +
-    (data.selected ? "Одна новинка на заказ" : shortCampaignStatus(data)) + '</strong></div>' +
-    (directAdd && data.available.length > 1 ? '<button class="text-button" type="button" data-campaign-action="choose">Выбрать другую</button>' : '') +
-    '</div>' + campaignNote(data);
+  return `<div class="tiles-heading">
+    ${campaignHeading(id,"Новинки за " + promoPriceLabel)}
+    <p class="campaign-condition">Одна на выбор от ${thresholdLabel}</p>
+  </div>
+  <div class="coupon-grid">${variantKeys.map(key => couponTile(key,data)).join("")}</div>
+  <p class="campaign-status">${shortCampaignStatus(data)}</p>${campaignFooter(data)}`;
 }
 
 function stripCard(data,id) {
-  return '<div class="strip-row"><span class="strip-photo">' + noveltyPhoto(featuredKey(data)) +
-    '</span><div class="strip-copy">' + campaignHeading(id) + '<p>' + shortCampaignStatus(data) +
-    (data.reason === "threshold" ? ' · от ' + thresholdLabel : '') + '</p></div>' +
-    campaignAction(data,{compact:true,choose:"Выбрать"}) + '</div>' +
-    (showCampaignProgress(data) ? amountProgress(data) : '') + campaignNote(data);
+  const progress = showCampaignProgress(data);
+  const message = data.reason === "threshold" ? shortCampaignStatus(data) + ' до ' + thresholdLabel : shortCampaignStatus(data);
+  return `<div class="strip-row">
+    <span class="strip-icon" aria-hidden="true">${data.selected ? tickIcon : giftIcon}</span>
+    <div class="strip-copy">${campaignHeading(id)}<p>${message}</p></div>
+    ${progress ? campaignAction(data,{compact:true,choose:"Выбрать"}) : compactRulesButton}
+  </div>
+  ${progress ? '<div class="strip-details">' + amountProgress(data) + compactRulesButton + '</div>' : ""}
+  ${campaignNote(data)}`;
 }
 
-function taskCard(data,id) {
-  const key = featuredKey(data);
-  return '<div class="task-head"><span class="task-icon">' + (data.eligible ? tickIcon : giftIcon) + '</span><div>' +
-    campaignHeading(id,"Соберите заказ от " + thresholdLabel) + '<p>' + shortCampaignStatus(data) +
-    '</p></div><img class="task-guest" src="brand/campaign-guest.png" alt=""></div>' +
-    (showCampaignProgress(data) ? amountProgress(data) : '') +
-    '<div class="task-reward"><div><strong>' + offerLabel + '</strong><p>' + noveltyName(key) + '</p>' +
-    (data.available.length > 1 && !data.selected ? '<p>Одна из ' + data.available.length + ' на выбор</p>' : '') +
-    '</div><div class="task-photo">' + noveltyPhoto(key) + '</div></div>' +
-    campaignAction(data) + campaignNote(data);
-}
-
-function priceCard(data,id) {
-  const key = featuredKey(data);
-  return '<div class="price-poster"><div><p class="campaign-kicker">Новинка на пробу</p>' +
-    '<h2 id="' + id + '" tabindex="-1" class="poster-price" aria-label="' + offerLabel + '">1<span>₽</span></h2>' +
-    '<span class="poster-condition">' + offerCondition + '</span></div><figure>' + noveltyPhoto(key) +
-    '<figcaption>' + noveltyName(key) + ' <del>' + money(products[key].price) + '</del></figcaption></figure></div>' +
-    '<div class="poster-foot"><strong>' + campaignStatus(data) + '</strong>' + campaignAction(data,{compact:true,choose:"Выбрать"}) + '</div>' + campaignNote(data);
-}
-
-function productChoice(key,data) {
+function shelfProduct(key,data) {
   const chosen = data.selected === key;
   const inStock = data.available.includes(key);
-  const label = chosen ? "В корзине" : !inStock ? "Нет в наличии" : data.eligible ? "Добавить за " + promoPriceLabel : data.reason === "threshold" ? "От " + thresholdLabel : "Недоступно";
-  return '<article class="campaign-product-choice' + (chosen ? ' is-chosen' : '') + '"><div class="shelf-media">' + noveltyPhoto(key) + '</div>' +
-    '<strong>' + noveltyName(key) + '</strong>' + priceTag(key) + '<button class="green" type="button" data-campaign-product="' + key +
-    '" aria-label="' + label + ' · ' + noveltyName(key) + '"' + (!data.eligible || !inStock || chosen ? ' disabled' : '') + '>' + label + '</button></article>';
+  const canChoose = data.eligible && inStock && !chosen;
+  const action = canChoose ? "Выбрать" : chosen ? "В корзине" : !inStock ? "Нет в наличии" : "";
+  const control = canChoose ? '<button class="green" type="button" data-campaign-product="' + key +
+    '" aria-label="Выбрать за ' + promoPriceLabel + ' · ' + noveltyName(key) + '">' + action + '</button>' :
+    action ? '<small class="shelf-product-state">' + action + '</small>' : "";
+  return `<article class="shelf-product${chosen ? ' is-chosen' : ''}">
+    <div class="shelf-image">${noveltyPhoto(key)}</div>
+    <strong class="shelf-name">${noveltyName(key)}</strong>
+    <div class="shelf-buy">${priceTag(key)}${control}</div>
+  </article>`;
 }
 
 function shelfCard(data,id) {
-  return '<div class="shelf-heading">' + campaignHeading(id,"Полка новинок") + '<span>' + promoPriceLabel + ' за одну</span></div>' +
-    '<p class="campaign-condition">' + offerCondition + '</p><div class="campaign-carousel" tabindex="0" aria-label="Четыре новинки">' +
-    variantKeys.map(key => productChoice(key,data)).join("") + '</div>' +
-    '<p class="campaign-status">' + campaignStatus(data) + '</p>' + (!data.eligible ? campaignAction(data) : '') + campaignNote(data);
+  const hint = data.reason === "threshold" ? shortCampaignStatus(data) + ' до ' + thresholdLabel : shortCampaignStatus(data);
+  return `<div class="shelf-heading">
+    <div>${campaignHeading(id,"Полка новинок")}<p class="campaign-condition">${hint}</p></div>
+    <div class="shelf-navigation" aria-label="Прокрутка полки">
+      <button type="button" class="shelf-arrow" data-campaign-scroll="-1" aria-label="Предыдущие новинки" disabled>${uiIcon("chevron")}</button>
+      <button type="button" class="shelf-arrow" data-campaign-scroll="1" aria-label="Следующие новинки">${uiIcon("chevron")}</button>
+    </div>
+  </div>
+  <div class="campaign-carousel" tabindex="0" role="group" aria-label="Новинки за ${promoPriceLabel}">
+    ${variantKeys.map(key => shelfProduct(key,data)).join("")}
+  </div>
+  ${campaignFooter(data,!data.eligible)}`;
 }
 
-const campaignRenderers = {photo:photoCard,goal:goalCard,tiles:couponGridCard,addon:addonCard,strip:stripCard,task:taskCard,dock:priceCard,shelf:shelfCard};
+const campaignRenderers = {photo:photoCard,goal:goalCard,tiles:couponGridCard,strip:stripCard,shelf:shelfCard};
 
 function renderPromoCard(key,data,panelId,titleId) {
-  if (data.reason === "region") return "";
+  if (!data.visible) return "";
   const state = data.eligible ? "ready" : data.reason === "threshold" ? "progress" : "unavailable";
-  return '<section id="' + panelId + '" class="campaign-card campaign-' + key + '" data-campaign-state="' + state +
-    '" aria-labelledby="' + titleId + '">' + campaignRenderers[key](data,titleId) +
-    '<button type="button" class="campaign-rules" data-campaign-action="rules" aria-haspopup="dialog">' +
-    infoIcon + ' Как это работает</button></section>';
+  return '<section id="' + panelId + '" class="campaign-card campaign-' + key + '" data-campaign-design="' + key +
+    '" data-campaign-state="' + state + '" data-campaign-selection="' + (data.selected || "") +
+    '" aria-labelledby="' + titleId + '">' + campaignRenderers[key](data,titleId) + '</section>';
 }
 
 function campaignRows(data,draft) {
@@ -238,15 +253,61 @@ function campaignRows(data,draft) {
     (data.selected ? '<button class="text-button campaign-remove" type="button" data-campaign-action="remove">Убрать новинку</button>' : '') + '</form>';
 }
 
+function updateShelfNavigation(shelf) {
+  const navigation = shelf.closest(".campaign-shelf").querySelector(".shelf-navigation");
+  navigation.querySelector('[data-campaign-scroll="-1"]').disabled = shelf.scrollLeft <= 1;
+  navigation.querySelector('[data-campaign-scroll="1"]').disabled = shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 1;
+}
+
+function renderLiveOffer(data,placement) {
+  const previous = byId("offerPanel");
+  if (!data.visible) {
+    previous?.remove();
+    return;
+  }
+  const slot = byId(placement);
+  const samePlacement = previous?.parentElement === slot;
+  const sameDesign = samePlacement && previous.dataset.campaignDesign === variant;
+  const enteringCart = currentScreen === "cart" && lastCampaignScreen !== "cart";
+  const signature = JSON.stringify([variant,data.sum,data.reason,data.available,data.selected,data.notice,
+    variant === "photo" && heroAlternatives]);
+  if (sameDesign && previous.dataset.renderKey === signature) {
+    if (enteringCart) {
+      previous.dataset.motion = "appear";
+      const shelf = previous.querySelector(".campaign-carousel");
+      if (shelf) updateShelfNavigation(shelf);
+    }
+    return;
+  }
+
+  const shelfOffset = sameDesign ? previous.querySelector(".campaign-carousel")?.scrollLeft || 0 : 0;
+  const previousFill = sameDesign ? previous.querySelector(".campaign-meter")?.style.getPropertyValue("--filled") : "";
+  previous?.remove();
+  slot.innerHTML = renderPromoCard(variant,data,"offerPanel","offerTitle");
+  const card = slot.firstElementChild;
+  card.dataset.renderKey = signature;
+  const shelf = card.querySelector(".campaign-carousel");
+  if (shelf) {
+    shelf.scrollLeft = shelfOffset;
+    updateShelfNavigation(shelf);
+  }
+  if (currentScreen !== "cart") return;
+  const meter = card.querySelector(".campaign-meter");
+  if (previousFill && meter && previousFill !== meter.style.getPropertyValue("--filled")) {
+    meter.style.setProperty("--filled-from",previousFill);
+    meter.classList.add("is-updating");
+  }
+  if (!sameDesign || enteringCart) card.dataset.motion = "appear";
+  else if (previous.dataset.campaignState === "progress" && data.eligible) card.dataset.motion = "unlock";
+  else if (data.selected && previous.dataset.campaignSelection !== data.selected) card.dataset.motion = "added";
+}
+
 function renderCampaign() {
   const placement = currentCampaignPlacement();
   const data = liveCampaignData();
-  const shelfOffset = byId("offerPanel")?.querySelector(".campaign-carousel")?.scrollLeft || 0;
-  for (const slot of document.querySelectorAll(".campaign-slot")) slot.replaceChildren();
-  byId(placement).innerHTML = renderPromoCard(variant,data,"offerPanel","offerTitle");
-  const shelf = byId("offerPanel")?.querySelector(".campaign-carousel");
-  if (shelf) shelf.scrollLeft = shelfOffset;
-  byId("offerPinned").hidden = data.reason === "region" || currentScreen !== "cart" || placement !== "offerPinned";
+  byId("offerPinned").hidden = !data.visible || currentScreen !== "cart" || placement !== "offerPinned";
+  renderLiveOffer(data,placement);
+  lastCampaignScreen = currentScreen;
   byId("dockPromo").hidden = currentScreen !== "catalog" || !showCampaignProgress(data);
   byId("dockPromoImage").src = imageFor(featuredKey(data));
   byId("dockState").textContent = data.reason === "threshold" ? "От " + thresholdLabel + " · ещё " + money(data.remaining) : campaignStatus(data);
@@ -257,7 +318,7 @@ function renderCampaign() {
 function renderReviewCampaign(data = liveCampaignData()) {
   const slot = byId("reviewCampaign");
   if (!slot) return;
-  slot.innerHTML = data.selected && data.reason !== "region"
+  slot.innerHTML = data.selected && data.visible
     ? '<div class="review-campaign"><span class="campaign-mini-icon">' + heartIcon + '</span><div><strong>' + offerLabel + '</strong><p>' +
       campaignStatus(data) + '</p></div>' + campaignAction(data,{compact:true}) + '</div>'
     : "";
@@ -277,7 +338,7 @@ function focusCampaign() {
 
 function showChoice(origin,preselected = null) {
   const data = liveCampaignData();
-  if (data.reason === "region") return;
+  if (!data.visible) return;
   const draft = data.eligible && data.available.includes(preselected) ? preselected : data.selected;
   const preview = !data.eligible && preselected
     ? '<div class="choice-preview">' + noveltyPhoto(preselected) + '<div><strong>' + noveltyName(preselected) + '</strong><p>' +
@@ -294,7 +355,8 @@ function showChoice(origin,preselected = null) {
 
 function showCampaignRules() {
   const rules = [
-    "Акция действует при заказе с доставкой по Москве, когда сумма товаров достигает " + thresholdLabel + ".",
+    "Предложение доступно постоянным покупателям со средним чеком онлайн-заказов от 1 200 до 1 500 ₽ за прошлый месяц.",
+    "В заказе с доставкой по Москве можно выбрать новинку, когда сумма товаров достигает " + thresholdLabel + ".",
     "Можно добавить одну новинку за " + promoPriceLabel + " вместо обычной цены.",
     "Ассортимент зависит от наличия. Предложение действует до окончания акции."
   ];
@@ -353,6 +415,13 @@ function campaignOrigin(target) {
 
 document.querySelector(".phone").addEventListener("click",event => {
   const target = event.target;
+  const arrow = target.closest("[data-campaign-scroll]");
+  if (arrow) {
+    const shelf = arrow.closest(".campaign-shelf").querySelector(".campaign-carousel");
+    const step = shelf.children[1].offsetLeft - shelf.children[0].offsetLeft;
+    shelf.scrollBy({left:Number(arrow.dataset.campaignScroll) * step,behavior:reducedMotion.matches ? "auto" : "smooth"});
+    return;
+  }
   const action = target.closest("[data-campaign-action]")?.dataset.campaignAction;
   const choice = target.closest("[data-campaign-product]")?.dataset.campaignProduct;
   const preview = target.closest("[data-preview-novelty]")?.dataset.previewNovelty;
@@ -366,6 +435,14 @@ document.querySelector(".phone").addEventListener("click",event => {
   if (action === "rules") showCampaignRules();
   if (action === "remove") applyCampaignChoice(null,origin);
   if (choice) applyCampaignChoice(choice,origin);
+});
+
+document.querySelector(".phone").addEventListener("scroll",event => {
+  if (event.target.matches?.(".campaign-carousel")) updateShelfNavigation(event.target);
+},true);
+window.addEventListener("resize",() => {
+  const shelf = byId("offerPanel")?.querySelector(".campaign-carousel");
+  if (shelf) updateShelfNavigation(shelf);
 });
 
 document.querySelector(".phone").addEventListener("change",event => {
